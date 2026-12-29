@@ -74,3 +74,39 @@ function render(place, data) {
   showTemperature();
   checkExtreme(todayCelsius);
 }
+
+// Cards for the next five days (index 0 is today, so it is skipped)
+function renderForecast(daily) {
+  $("forecast").innerHTML = daily.time.slice(1).map((date, index) => {
+    const i = index + 1;
+    const [label, icon] = describe(daily.weather_code[i]);
+    return `
+      <article class="rounded-xl bg-white/95 p-4">
+        <h3 class="font-bold">${formatDate(date)}</h3>
+        <p class="my-2 text-4xl" role="img" aria-label="${label}">${icon}</p>
+        <p>🌡️ ${daily.temperature_2m_max[i]}°C</p>
+        <p>💨 ${daily.wind_speed_10m_max[i]} m/s</p>
+        <p>💧 ${daily.relative_humidity_2m_mean[i]}%</p>
+      </article>`;
+  }).join("");
+}
+
+async function loadWeather(latitude, longitude, place, request) {
+  const data = await getJSON(WEATHER_URL, {
+    latitude,
+    longitude,
+    current: "temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code",
+    daily: "weather_code,temperature_2m_max,wind_speed_10m_max,relative_humidity_2m_mean",
+    forecast_days: 6,
+    wind_speed_unit: "ms",
+    timezone: "auto",
+  });
+  if (request !== latestRequest) return false;
+
+  render(place, data);
+  renderForecast(data.daily);
+  $("current").classList.remove("hidden");
+  $("extended").classList.remove("hidden");
+  hideMessage();
+  return true;
+}
