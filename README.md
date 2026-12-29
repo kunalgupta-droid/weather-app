@@ -17,3 +17,18 @@ There is nothing to install and no API key to add.
 1. Unzip the project.
 2. Open the folder in VS Code and start `index.html` with the Live Server extension.
 3. An internet connection is needed for Tailwind and the weather data.
+
+## How to use
+1. Type a city name and press **Search**, or choose **Use my location** and allow access.
+2. Use **Show °F** to change today's temperature unit.
+3. Pick a city from the dropdown to load it again.
+
+## Files
+| File | Purpose |
+|---|---|
+| `index.html` | Page layout |
+| `style.css` | Backgrounds and rain animation |
+| `script.js` | API calls, rendering, storage and events |
+
+## Credits
+Weather and city data from [Open-Meteo](https://open-meteo.com/).
