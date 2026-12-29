@@ -13,6 +13,17 @@
       <h1 class="text-3xl font-bold">Skycast</h1>
       <p>Today’s sky and the next five days.</p>
     </header>
+
+    <section class="rounded-2xl bg-white/95 p-4">
+      <form id="search-form" class="flex flex-col gap-2 sm:flex-row" novalidate>
+        <label for="city" class="sr-only">City name</label>
+        <input id="city" class="flex-1 rounded-lg border border-slate-300 px-3 py-2" placeholder="Enter a city, e.g. Jaipur" autocomplete="off">
+        <button class="rounded-lg bg-indigo-700 px-4 py-2 font-semibold text-white">Search</button>
+        <button type="button" id="locate" class="rounded-lg border border-indigo-700 px-4 py-2 font-semibold text-indigo-700">Use my location</button>
+      </form>
+      <select id="recent" class="mt-2 hidden w-full rounded-lg border border-slate-300 px-3 py-2" aria-label="Recently searched cities"></select>
+      <p id="message" class="mt-2 hidden rounded-lg p-3" role="status"></p>
+    </section>
   </main>
   <script src="script.js"></script>
 </body>
