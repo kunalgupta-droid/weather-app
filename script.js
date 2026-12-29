@@ -150,3 +150,50 @@ function useMyLocation() {
     { timeout: 10000 }
   );
 }
+
+// Recently searched cities are kept in localStorage
+function getRecent() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("recentCities"));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function showRecent() {
+  const cities = getRecent();
+  const select = $("recent");
+  select.classList.toggle("hidden", cities.length === 0);
+  select.replaceChildren(new Option("Recently searched cities", ""), ...cities.map((c) => new Option(c, c)));
+}
+
+function saveRecent(city) {
+  const others = getRecent().filter((c) => c.toLowerCase() !== city.toLowerCase());
+  try {
+    localStorage.setItem("recentCities", JSON.stringify([city, ...others].slice(0, 5)));
+  } catch {
+    return; // storage is blocked: the app still works without history
+  }
+  showRecent();
+}
+
+// Event listeners
+$("search-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  searchCity($("city").value);
+});
+$("locate").addEventListener("click", useMyLocation);
+$("unit").addEventListener("click", () => {
+  isCelsius = !isCelsius;
+  showTemperature();
+});
+$("recent").addEventListener("change", (event) => {
+  const city = event.target.value;
+  if (!city) return;
+  $("city").value = city;
+  event.target.value = "";
+  searchCity(city);
+});
+
+showRecent();
