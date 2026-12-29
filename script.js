@@ -110,3 +110,43 @@ async function loadWeather(latitude, longitude, place, request) {
   hideMessage();
   return true;
 }
+
+async function searchCity(name) {
+  const city = name.trim();
+  const request = ++latestRequest;
+  if (!city) return showMessage("Please enter a city name.");
+  if (!/^[\p{L}\p{M} .,'’-]{2,}$/u.test(city)) {
+    return showMessage("Enter a valid city name using letters only.");
+  }
+  showMessage("Loading weather…", false);
+  try {
+    const geo = await getJSON(GEO_URL, { name: city, count: 1 });
+    if (request !== latestRequest) return;
+    if (!geo.results) return showMessage(`No city found for “${city}”. Check the spelling.`);
+
+    const { latitude, longitude, name: found, country } = geo.results[0];
+    const place = country ? `${found}, ${country}` : found;
+    if (await loadWeather(latitude, longitude, place, request)) saveRecent(city);
+  } catch (error) {
+    if (request === latestRequest) showMessage(error.message);
+  }
+}
+
+function useMyLocation() {
+  const request = ++latestRequest;
+  if (!navigator.geolocation) return showMessage("Your browser does not support location.");
+  showMessage("Finding your location…", false);
+  navigator.geolocation.getCurrentPosition(
+    async ({ coords }) => {
+      try {
+        await loadWeather(coords.latitude, coords.longitude, "Your location", request);
+      } catch (error) {
+        if (request === latestRequest) showMessage(error.message);
+      }
+    },
+    () => {
+      if (request === latestRequest) showMessage("Location unavailable. Allow access or search by city.");
+    },
+    { timeout: 10000 }
+  );
+}
