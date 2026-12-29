@@ -39,3 +39,38 @@ async function getJSON(url, params) {
   }
   return response.json();
 }
+
+function showTemperature() {
+  const value = isCelsius ? todayCelsius : (todayCelsius * 9) / 5 + 32;
+  $("temp").textContent = `${value.toFixed(1)}°${isCelsius ? "C" : "F"}`;
+  $("unit").textContent = isCelsius ? "Show °F" : "Show °C";
+}
+
+// Custom alert banner for extreme heat or cold
+function checkExtreme(temp) {
+  let text = "";
+  if (temp > 40) text = "🔥 Extreme heat: above 40°C. Stay indoors and drink plenty of water.";
+  if (temp < 0) text = "🥶 Freezing: below 0°C. Wear warm layers and watch for ice.";
+  $("alert").textContent = text;
+  $("alert").classList.toggle("hidden", !text);
+}
+
+const formatDate = (iso) =>
+  new Date(`${iso}T00:00`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+
+function render(place, data) {
+  const now = data.current;
+  const [label, icon, theme] = describe(now.weather_code);
+  todayCelsius = now.temperature_2m;
+  isCelsius = true;
+
+  $("place").textContent = place;
+  $("date").textContent = formatDate(now.time.slice(0, 10));
+  $("icon").textContent = icon;
+  $("condition").textContent = label;
+  $("wind").textContent = now.wind_speed_10m;
+  $("humidity").textContent = now.relative_humidity_2m;
+  document.body.className = `min-h-screen text-slate-900 ${theme}`;
+  showTemperature();
+  checkExtreme(todayCelsius);
+}
