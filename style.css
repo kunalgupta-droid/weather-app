@@ -7,3 +7,22 @@ body.sunny  { background-image: linear-gradient(160deg, #0b5fa5, #e8a33d); }
 body.cloudy { background-image: linear-gradient(160deg, #46566b, #94a7b8); }
 body.snowy  { background-image: linear-gradient(160deg, #5d7896, #cfdeea); }
 body.rainy  { background-image: linear-gradient(160deg, #111c33, #3d5473); }
+
+/* Falling rain drawn behind the content */
+body.rainy::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(transparent 60%, rgba(200, 225, 255, 0.6));
+  background-size: 2px 60px;
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 28px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 28px);
+  animation: rain 0.5s linear infinite;
+}
+@keyframes rain {
+  to { background-position: 0 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.rainy::before { animation: none; }
+}
