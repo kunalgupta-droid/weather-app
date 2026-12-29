@@ -1,0 +1,9 @@
+/* Background changes with the weather (class is set by script.js) */
+body {
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(160deg, #3157a4, #6fa8dc) fixed;
+}
+body.sunny  { background-image: linear-gradient(160deg, #0b5fa5, #e8a33d); }
+body.cloudy { background-image: linear-gradient(160deg, #46566b, #94a7b8); }
+body.snowy  { background-image: linear-gradient(160deg, #5d7896, #cfdeea); }
+body.rainy  { background-image: linear-gradient(160deg, #111c33, #3d5473); }
