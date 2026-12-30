@@ -1,6 +1,6 @@
 # Skycast
 
-A weather forecast app made with HTML, Tailwind CSS and JavaScript.
+A weather forecast app made with HTML, Tailwind CSS and JavaScript for knowing real time weather of any location.
 
 ## Features
 - Search by city, or use your current location
@@ -12,11 +12,14 @@ A weather forecast app made with HTML, Tailwind CSS and JavaScript.
 - Error messages shown on the page
 
 ## Setup
-There is nothing to install and no API key to add.
+No installation or API key is needed.
 
-1. Unzip the project.
-2. Open the folder in VS Code and start `index.html` with the Live Server extension.
-3. An internet connection is needed for Tailwind and the weather data.
+1. Clone the repository:
+   `git clone https://github.com/kunalgupta-droid/weather-app.git`
+   (or use *Code → Download ZIP* and extract it)
+2. Open the project folder in VS Code.
+3. Right-click index.html and choose *Open with Live Server*.
+4. Stay connected to the internet, as Tailwind CSS and the weather data load online.
 
 ## How to use
 1. Type a city name and press **Search**, or choose **Use my location** and allow access.
@@ -32,3 +35,6 @@ There is nothing to install and no API key to add.
 
 ## Credits
 Weather and city data from [Open-Meteo](https://open-meteo.com/).
+
+## Notes
+Weather data comes from Open-Meteo, so it may differ slightly from other sites.
